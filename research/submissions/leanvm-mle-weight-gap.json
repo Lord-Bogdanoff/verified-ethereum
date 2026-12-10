@@ -17,14 +17,9 @@
   ],
   "research_direction": "Exact algebraic distance spectrum and soundness bounds for leanVM multilinear opening verification over GF(2^128)",
   "provenance": {
-    "mode": "formalization",
-    "sources": [
-      {
-        "title": "leanVM Statement.Verifier.Multilinear (pinned commit b813e6792f81be77b6b6bef8baae539a0426fe48)",
-        "url": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/formal/Statement/Verifier/Multilinear.lean"
-      }
-    ],
-    "discovery_basis": "Audited 219 merged verified-ethereum artifacts and 168 open PRs. Independently proved the coordinate-slicing induction classifying all minimum-weight multilinear differences and the sharp second distance q*(q-1)^(m-1) directly for pinned leanVM multilinearEval, verified across all six Policy v7 Lean 4.36 kernels with zero self-definitions."
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Audited 219 merged verified-ethereum artifacts and 168 open PRs. Independently proved the coordinate-slicing induction classifying all minimum-weight multilinear differences and the sharp second distance q*(q-1)^(m-1) directly for pinned leanVM Statement.Verifier.Multilinear multilinearEval, verified across all six Policy v7 Lean 4.36 kernels with zero self-definitions."
   },
   "evidence": {
     "kind": "formal",
