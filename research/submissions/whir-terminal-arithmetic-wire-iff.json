@@ -1,0 +1,32 @@
+{
+  "schema_version": 3,
+  "problem": "verified-ethereum",
+  "kind": "lemma",
+  "title": "The exact raw byte language of leanVM terminal WHIR arithmetic with a single query challenge",
+  "claim": "For any deterministic permutation interface, initial and final states, dimensions, supplied lane rows, fold rounds, claim and weight, the compiled arithmetic program returns the specified final state iff the input is the little-endian encoding of 2^mu + extra coefficients, a nonce and mu quadratic pairs followed by exactly the final unread bytes, with empty initial ground, valid nonce, all sampled row identities, the weighted low-table evaluation identity, and the stated sponge, root and read-log equations. The replay folds the pairs without invoking run.",
+  "novelty": "Starts from arbitrary raw input, not an assumed canonical scalar stream or an accepted higher-level witness. The proof recovers the exact original encoding as well as proving replay. It proves both word codec directions bit by bit, then composes both directions across the nonce and adaptive sumcheck.",
+  "prior_art": [
+    {
+      "reference": "Statement.Verifier.Whir, Bus and Transcript; terminal replay work #761 and #762",
+      "relationship": "Uses the pinned arithmetic and interpreter. The distinction is inverse byte factorization for every input and prescribed output state of the fused arithmetic fragment, rather than a claim discrepancy or a forward tail simulation."
+    }
+  ],
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xFb5f4cbA651E91BA0C856a12E2692fb1BD290Fa2",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "AI-assisted theorem design, Lean proof and verification against the pinned interpreter."
+  },
+  "limitations": "The program uses one squeeze and the first min(128 / depth, count) positions. Rows are supplied directly, not authenticated here. This is not full whirLevels, a proof of nonce existence or a proof that the deployed prover always satisfies the algebraic identities.",
+  "research_direction": "leanVM transcript completeness",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Derived the two directions from the pinned word codec and continuation semantics, with a separate transcript fold for the verifier's quadratic updates."
+  },
+  "evidence": {
+    "artifact_path": "research/artifacts/whir-terminal-arithmetic-wire-iff.json",
+    "kind": "formal",
+    "reproduce": "Replay the verified theorem in the artifact using the pinned Lean 4.36 formal verifier."
+  }
+}
