@@ -1,0 +1,32 @@
+{
+  "schema_version": 3,
+  "problem": "verified-ethereum",
+  "kind": "lemma",
+  "title": "Which inconsistent two-cell reads maximize permutation collisions in leanVM memory fingerprints?",
+  "claim": "Main.sharp reduces the pinned zero-counter memory fingerprint plus shift to a common offset and a linear form on address and two limbs. Over any finite field of size q, fix two distinct address tags, offset, public words u,v and reads r,s with at least one wrong word. For uniform independent address and limb weights, at most 2q^2-q of q^3 triples match the two fingerprints in either order. Equality holds exactly when u+v=r+s. Swapping any distinct words attains this, explicitly (0,0),(1,0) read as (1,0),(0,0) at q=2130706433^5. Thus the exact worst-case probability is (2q^2-q)/q^3.",
+  "novelty": "The equality criterion identifies all worst traces, not just swaps. When totals agree, each limb-weight pair admits one crossed address weight unless the direct assignment already admits every weight. If totals differ, conservation confines limb weights to one line.",
+  "prior_art": [
+    {
+      "reference": "Statement.Verifier.Bus.fingerprints and Statement.Prover.Bus.memTabA",
+      "relationship": "These specify the tuple and slot order. The proof expands the verifier memory entry and counts direct and crossed matches jointly."
+    }
+  ],
+  "research_direction": "IV-D: two-cell write-once memory permutation soundness",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Derived by slicing along the address coefficient. Checked pinned bus definitions and recent submission titles, not an exhaustive prior-art search."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/mw3-ivd-2.json",
+    "reproduce": "Check Main.sharp in the bundled Lean 4.36 source with the pinned policy v7 verifier."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xFb5f4cbA651E91BA0C856a12E2692fb1BD290Fa2",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "AI-assisted derivation, Lean formalization and verification."
+  },
+  "limitations": "Two fixed public cells, equal zero counters and exact fingerprint permutation only. Not a grand-product, transcript or full VM soundness theorem. The pinned leanVM E is GF(2^128); KoalaBear degree five is a separate cardinality specialization, not the pinned field."
+}
