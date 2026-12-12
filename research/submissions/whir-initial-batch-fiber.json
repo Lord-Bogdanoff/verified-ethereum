@@ -1,0 +1,36 @@
+{
+  "schema_version": 3,
+  "problem": "verified-ethereum",
+  "kind": "lemma",
+  "title": "Exactly when two stack batches agree after the first six WHIR folds of an accepted leanVM proof",
+  "claim": "For every deterministic permutation oracle and every accepted verifyWith input, extract the states from the bytecode seed through ring switching and the stack challenge x. The successful WHIR run starts with Horner evaluation at x of the stacked values and pointwise basis polynomials. For every replacement coefficient list Y, the six initial folds from that state return the same challenge pairs and transcript state with claim b + product(alpha) * polyEval Y x for one common b. Agreement with the original folded claim is equivalent to some zero alpha or equal evaluations at x.",
+  "novelty": "The executable replay identifies the full fiber of the first level's folded scalar. It separates loss of information in polynomial batching from collapse in a later fold, without a nonzero-challenge assumption.",
+  "prior_art": [
+    {
+      "reference": "verified-ethereum #773, #780 and #789",
+      "relationship": "Ladder extraction, terminal consistency and glue invariants concern the accepted path. Here the comparison varies the input polynomial on that path's actual initial state."
+    },
+    {
+      "reference": "verified-ethereum #790",
+      "relationship": "Nonce replay concerns producer completeness. This result starts from acceptance and classifies equality of the resulting scalar for all batches."
+    }
+  ],
+  "research_direction": "Algebraic soundness of the leanVM stacked polynomial opening",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Derived the affine response by induction on the pinned foldRounds and connected powers to Horner evaluation. Comparison limited to the supplied digest and pinned verifier definitions."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/whir-initial-batch-fiber.json",
+    "reproduce": "Check Main.initialBatch under the pinned Lean 4.36 policy v7 with the six kernel checks."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xFb5f4cbA651E91BA0C856a12E2692fb1BD290Fa2",
+    "contributions": "AI-assisted theorem design, Lean formalization and verification.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0"
+  },
+  "limitations": "Replacement batches replay only the initial folds, not the entire verifier. This is a deterministic equation, not a probability bound or witness extraction."
+}
