@@ -1,0 +1,32 @@
+{
+  "schema_version": 3,
+  "problem": "verified-ethereum",
+  "kind": "lemma",
+  "title": "Exact withholding error and SHA-256 cell binding for 128-column PeerDAS sampling",
+  "claim": "For any byte matrix with 128 columns and valid SHA-256 cell branches at generalized indices 128+c under per-row roots, fix a withheld set W of size w>64. The rational fraction of ordered s-draw schedules avoiding W and verifying every sampled row is ((128-w)/128)^s, at most (63/128)^s. For each accepted schedule and sampled position, a second valid opening gives identical cell bytes, a SHA-256 collision on the two cells, or a branch search returning distinct colliding 64-byte inputs.",
+  "novelty": "The finite equivalence counts whole authenticated column schedules, not independent cells. It covers repetitions, empty schedules and total withholding, and pairs the sharp threshold with concrete collision extraction rather than hash injectivity.",
+  "prior_art": [
+    {
+      "reference": "EthLib.Serialization.Proofs.Ssz.Merkle.Authentication.verifyMerkleProof_binding",
+      "relationship": "Reuses same-index digest binding and lifts it to raw cell bytes for the sampled matrix."
+    }
+  ],
+  "research_direction": "IV-C LeanDA: authenticated blob-column sampling",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Constructed a schedule bijection over the complement of the withheld set and composed the pinned branch verifier with cell hashing. The independent sampling formula itself is standard."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/mw-ivc-peerdas-2.json",
+    "reproduce": "Run the policy v7 full Lean verifier on the bundle exporting Custody.sampling."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xFb5f4cbA651E91BA0C856a12E2692fb1BD290Fa2",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "AI-assisted formulation, Lean proof and kernel verification."
+  },
+  "limitations": "Static erasures, uniform independent draws with replacement and valid reference openings. Applies to extended Reed-Solomon matrices but does not prove coding validity, recovery, protocol conformance or quantum collision hardness. No adaptive serving model."
+}

@@ -1,0 +1,14 @@
+{
+  "version": 2,
+  "imports": [
+    "Mathlib.Data.Fintype.BigOperators",
+    "Mathlib.SetTheory.Cardinal.Finite",
+    "Mathlib.Data.Rat.Cast.Order",
+    "Mathlib.Tactic.NormNum",
+    "Mathlib.Tactic.Positivity",
+    "EthLib.Serialization.Proofs.Ssz.Merkle.Authentication"
+  ],
+  "source": "open EthLib EthLib.Serialization.Ssz EthLib.Cryptography.Hash.Sha256\nnamespace Custody\nset_option maxHeartbeats 800000\n\ntheorem sampling (s rows : ℕ) (W : Finset (Fin 128)) (hw : 64 < W.card)\n    (root : Fin rows → ByteArray) (cell : Fin rows → Fin 128 → ByteArray)\n    (path : Fin rows → Fin 128 → List ByteArray)\n    (valid : ∀ r c, verifyMerkleProof (EthLib.Cryptography.Hash.Sha256.hash (cell r c)) (path r c) (128 + c.val) (root r) = .ok true) :\n    let accepts := fun q : Fin s → Fin 128 => ∀ i, q i ∉ W ∧ ∀ r,\n      verifyMerkleProof (EthLib.Cryptography.Hash.Sha256.hash (cell r (q i))) (path r (q i)) (128 + (q i).val) (root r) = .ok true\n    let p := (Nat.card {q // accepts q} : ℚ) / Nat.card (Fin s → Fin 128)\n    (p = (((128 - W.card : ℕ) : ℚ) / 128) ^ s ∧ p ≤ (63/128 : ℚ)^s) ∧\n    ∀ (q : Fin s → Fin 128), accepts q → ∀ i r (x : ByteArray) (b : List ByteArray),\n      verifyMerkleProof (EthLib.Cryptography.Hash.Sha256.hash x) b (128 + (q i).val) (root r) = .ok true →\n      x = cell r (q i) ∨ (x ≠ cell r (q i) ∧ EthLib.Cryptography.Hash.Sha256.hash x = EthLib.Cryptography.Hash.Sha256.hash (cell r (q i))) ∨\n      ∃ a d, findBranchCollision (128 + (q i).val) 0 (EthLib.Cryptography.Hash.Sha256.hash x) (EthLib.Cryptography.Hash.Sha256.hash (cell r (q i))) b (path r (q i)) = some (a,d) ∧\n        a.size = 64 ∧ d.size = 64 ∧ a ≠ d ∧ EthLib.Cryptography.Hash.Sha256.hash a = EthLib.Cryptography.Hash.Sha256.hash d := by\n  intro accepts p\n  constructor\n  · let e : {q // accepts q} ≃ (Fin s → ↥(Wᶜ)) :=\n      { toFun := fun q i => ⟨q.val i, Finset.mem_compl.mpr (q.property i).1⟩\n        invFun := fun f => ⟨fun i => (f i).val, fun i =>\n          ⟨Finset.mem_compl.mp (f i).property, fun r => valid r _⟩⟩\n        left_inv := fun _ => rfl\n        right_inv := fun _ => rfl }\n    have hp : p = (((128 - W.card : ℕ) : ℚ) / 128) ^ s := by\n      unfold p\n      rw [Nat.card_congr e, Nat.card_eq_fintype_card, Nat.card_eq_fintype_card,\n        Fintype.card_fun, Fintype.card_fun, Fintype.card_coe, Finset.card_compl]\n      simp only [Fintype.card_fin, Nat.cast_pow, div_pow, Nat.cast_ofNat]\n    refine ⟨hp, ?_⟩\n    rw [hp]\n    apply pow_le_pow_left₀ (by positivity)\n    apply div_le_div_of_nonneg_right _ (by norm_num)\n    exact_mod_cast (show 128 - W.card ≤ 63 by omega)\n  · intro q hq i r x b hb\n    by_cases hx : x = cell r (q i)\n    · exact Or.inl hx\n    right\n    rcases verifyMerkleProof_binding hb ((hq i).2 r) with same | ⟨a,d,h,_,_,rest⟩\n    · exact Or.inl ⟨hx,same⟩\n    · exact Or.inr ⟨a,d,h,rest⟩\nend Custody\n",
+  "theorem": "Custody.sampling",
+  "dependencies": []
+}
