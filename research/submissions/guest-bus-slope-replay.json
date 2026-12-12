@@ -1,0 +1,32 @@
+{
+  "schema_version": 3,
+  "problem": "verified-ethereum",
+  "kind": "lemma",
+  "title": "When one leanVM bus fingerprint per public word determines guest statement bytes up to Keccak collision",
+  "claim": "Fix any valid execution for statement s under an IV. At either public address, the memory component of fingerprints with weights [u,v,w,1,a] and fixed counter is injective on words exactly when a lies outside the embedded base field. For such a, matching both execution reads against statement t under the same IV is equivalent both to validity of that execution for t and to equality of statementPreimage bytes or a Node.Collides witness for those bytes.",
+  "novelty": "The proof isolates two distinct obstructions. A base-field slope identifies the limb pairs (k,0) and (0,1); conversely any unequal second limbs with equal probes recover the slope as a base-field quotient. After that loss is excluded, digest decoding leaves precisely the outer hash collision alternative.",
+  "prior_art": [
+    {
+      "reference": "Statement.Verifier.Bus, Statement.LeanIsa and Statement.LeanVmGuest",
+      "relationship": "Uses the pinned fingerprint, public reads and guest serialization. The criterion concerns word separation rather than publicInputPhase transcript generation."
+    }
+  ],
+  "research_direction": "leanVM memory bus separation and guest byte binding",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Derived from the two embedded limbs in the pinned memory tuple and the four public digest lanes. Review limited to supplied digest excerpts and pinned definitions; no global priority claim."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/guest-bus-slope-replay.json",
+    "reproduce": "Check Main.busReplay in the version 2 bundle with the policy v7 Lean 4.36 verifier."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xFb5f4cbA651E91BA0C856a12E2692fb1BD290Fa2",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "AI-assisted theorem design, Lean proof and verification."
+  },
+  "limitations": "Rowwise normalized probes at the two public addresses, not extraction from verifyWith or a global bus balance. Public memory holds the digest, not the preimage. Literal byte uniqueness requires ruling out the displayed collision."
+}
