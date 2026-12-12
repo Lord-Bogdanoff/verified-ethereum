@@ -1,0 +1,36 @@
+{
+  "schema_version": 3,
+  "problem": "verified-ethereum",
+  "kind": "lemma",
+  "title": "Exact PeerDAS committee custody failure counts and the least validator budget for 64-bit soundness",
+  "claim": "For 1 <= c <= 128, take V independent uniform c-subsets of 128 columns. Write D=binom(128,c)^V. In increasing order k=0..63 compute a(k)=binom(128,k)binom(k,c)^V minus the sum over j<k of a(j)binom(128-j,k-j). The number of assignments covering fewer than 64 columns is exactly F=sum a(k), out of D. The least V with 2^64 F < D is the first passing index in 0..193. The theorem proves this search succeeds, excludes every smaller index and witnesses a reconstructible assignment there. For c<64 it also witnesses coverage exactly c at that same budget.",
+  "novelty": "Double counting assignment-container pairs removes overlap between distinct failure containers. The proof separates exact committee failure from a coarse bound used only to terminate the minimum search. It counts shared custody across validators, not single-probe misses or polynomial decoding.",
+  "prior_art": [
+    {
+      "reference": "PeerDAS and LeanDA custody model (IV-C)",
+      "relationship": "Uses the 64-of-128 coverage criterion as the model input and studies independent fixed-size validator rows."
+    },
+    {
+      "reference": "Binomial inversion on finite subsets",
+      "relationship": "Specializes the classical triangular counting argument to a finite committee with repeats across rows."
+    }
+  ],
+  "research_direction": "IV-C: PeerDAS multi-validator custody and reconstruction",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Count containing k-subsets first by committee and then by container. Isolate the diagonal term and use the 63rd count to certify a bounded search for the first strict crossing."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/mw7-ve-peerdas-custody.json",
+    "reproduce": "Check Custody.sharp in the version 2 Lean bundle with the pinned policy v7 verifier and its six kernels."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xFb5f4cbA651E91BA0C856a12E2692fb1BD290Fa2",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "AI-assisted derivation, Lean formalization and verification of the finite counting and threshold argument."
+  },
+  "limitations": "The probability is a uniform finite count ratio. No claim of independent real subnet assignments, network delivery, cryptographic binding or Reed-Solomon decoder correctness. The threshold is parametric, not a certified numeric lookup table."
+}
