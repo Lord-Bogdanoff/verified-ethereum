@@ -1,0 +1,32 @@
+{
+  "schema_version": 3,
+  "problem": "verified-ethereum",
+  "kind": "lemma",
+  "title": "Exact replay of leanVM's 64-byte bus boundary and separation of memory counters from both cell limbs",
+  "claim": "For every column array, layout, point, pure permutation implementation, nonce budget, tree list and incoming verifier state, runFrom emits the four framework MLEs in exactly 64 bytes. On this prefix before any suffix the compiled four reads return a specified result iff no ground challenge was waiting and that result consists of the two memory limbs and both final counters with the exact four absorptions, extended scalar history and untouched suffix, roots and openings. For weights [0,0,i,j,k] the memory fingerprint agrees with a replacement triple iff i times the counter difference plus j and k times the respective limb differences vanishes. Agreement for every weight list is equivalent to equality of the triple.",
+  "novelty": "Isolates the post-GKR, pre-bytecode-share boundary. The same column evaluations give both an exact state-level decoder criterion and the full linear ambiguity of the memory component, without assuming that a single fingerprint determines the cell.",
+  "prior_art": [
+    {
+      "reference": "Statement.Prover.Bus.busFast and Statement.Verifier.Bus.verifyBusBalance",
+      "relationship": "Uses their four sends and reads in order and the pinned fingerprints function. The adjacent product walk and bytecode share are not reproved."
+    }
+  ],
+  "research_direction": "Byte completeness of the leanVM memory bus framework claims",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Isolate the framework segment, invert each little-endian field encoding and test three basis weights against the decoded memory triple."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/memory-counter-replay.json",
+    "reproduce": "Check Main.memoryReplay in the version 2 artifact under full Lean policy 7 with Lean 4.36.0."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xFb5f4cbA651E91BA0C856a12E2692fb1BD290Fa2",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "AI-assisted theorem design, Lean proof and verification."
+  },
+  "limitations": "Local replay and fingerprint equality, not chronological memory soundness or full verifier acceptance. The pinned segment sends final counters, not a standalone timestamp-difference proof."
+}
