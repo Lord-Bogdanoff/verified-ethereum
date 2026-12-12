@@ -1,0 +1,36 @@
+{
+  "schema_version": 3,
+  "problem": "verified-ethereum",
+  "kind": "lemma",
+  "title": "Exact shared-challenge fibers and two-opening extraction for batches of leanVM WHIR lane pairs",
+  "claim": "Fix a reference pair per row, row sites, and a challenge w at which a different table matches every one-round foldRow output. The matching challenge pairs are exactly those preserving the effective scalar at every changed row. Their count is q if all changes share one lifted site, and 1 otherwise, out of q squared uniform pairs. For every w and selected row a single-row change attains q; on n distinct finite sites both changed columns are evaluations of polynomials of degree below n. Two different effective scalars recover both lane values. The same law holds for the affine fold over fields of order 2130706433^5.",
+  "novelty": "Classifies the whole fiber of an arbitrary anchored batch, allowing repeated sites. It couples the count with row-selective polynomial attainment and explicit recovery rather than just bounding two-site collisions.",
+  "prior_art": [
+    {
+      "reference": "Statement.Verifier.Whir, foldRow and foldLanes",
+      "relationship": "Uses the pinned pairing order and scalar directly for two lanes."
+    },
+    {
+      "reference": "verified-ethereum: whir-two-site-independence",
+      "relationship": "Related two-site collapse count; here the support of all differing rows determines the entire challenge set."
+    }
+  ],
+  "research_direction": "WHIR trace consistency and opening extraction",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Derived by subtracting a known matching fold, intersecting the resulting equations and interpolating a one-row perturbation. Search limited to pinned source and local digest."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/whir-trace-pair-fibers.json",
+    "reproduce": "Check Main.traceFiber with the pinned Lean 4.36 policy v7 bundle verifier."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xFb5f4cbA651E91BA0C856a12E2692fb1BD290Fa2",
+    "contributions": "AI-assisted proof design, Lean formalization and verification.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0"
+  },
+  "limitations": "Single round and two lanes. Reference rows are inputs, not derived from execution semantics. No Merkle binding, Fiat-Shamir distribution or full verifier soundness. The pinned extension is binary; the KoalaBear-size instance is a separate algebraic specialization. The witness depends on w, not on a fresh challenge."
+}
