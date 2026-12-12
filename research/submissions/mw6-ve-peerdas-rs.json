@@ -1,0 +1,36 @@
+{
+  "schema_version": 3,
+  "problem": "verified-ethereum",
+  "kind": "lemma",
+  "title": "PeerDAS distinct-column custody: exact miss counts and sharp two-axis Reed-Solomon recovery",
+  "claim": "On 128 distinct field nodes, every matrix with degree below 64 on each line is reconstructed entrywise by nested interpolation on any 64 by 64 subgrid. Every prescribed pair of 63-line sets supports a nonzero valid matrix vanishing exactly on their union. For the same withheld column set W used in the sampling experiment, two valid matrices can agree off W and differ globally iff |W| >= 65. Exactly choose(128-|W|,s) of choose(128,s) uniform s-subsets miss W for s <= 128. The miss rate is strictly below the independent replacement rate iff s >= 2 and 0 < |W| < 128.",
+  "novelty": "Links the exact ambiguity threshold to subset sampling on the same mask. The witness can hide all differences inside any prescribed 65 by 65 rectangle. The comparison uses integer cross products, including sample sizes exceeding the available population.",
+  "prior_art": [
+    {
+      "reference": "verified-ethereum #995 (mw-ivc-peerdas-2)",
+      "relationship": "With-replacement sampling and cell binding provide the comparison setting, not an imported proof. Here the samples are subsets."
+    },
+    {
+      "reference": "verified-ethereum #1005",
+      "relationship": "Conflicting RS line audits are distinct from decoding a tensor code and characterizing every ambiguous column mask."
+    }
+  ],
+  "research_direction": "IV-C: post-quantum PeerDAS custody and erasure recovery",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Independent Lean derivation using classical nodal products, interpolation and binomial recurrence. Prior comparison limited to the supplied track digest and task description; no claim of priority for those methods."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/mw6-ve-peerdas-rs.json",
+    "reproduce": "Replay Main.custody using the pinned Policy v7 Lean checker."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xFb5f4cbA651E91BA0C856a12E2692fb1BD290Fa2",
+    "contributions": "Formulated and proved the reconstruction, attainment and distinct sampling theorem in Lean.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0"
+  },
+  "limitations": "Product-code model with fixed erasures and uniform sampling. Assumes valid lines; no commitment, network, implementation or quantum reduction."
+}
