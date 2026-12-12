@@ -1,0 +1,36 @@
+{
+  "schema_version": 3,
+  "problem": "verified-ethereum",
+  "kind": "lemma",
+  "title": "PeerDAS cell audits: exact batch acceptance and the minimum footprint of conflicting RS lines",
+  "claim": "Over a finite field of size q, fix any R by 128 table and independent row and column polynomials of degrees below 64 and k respectively (k positive), with injective evaluation grids. Let C count cells matching both claims. For t uniform independent cell draws with replacement, batch the two residuals per draw with independent uniform field weights and test for zero. The theorem counts accepting transcripts exactly: for R positive their fraction is 1/q + (1-1/q)(C/(128R))^t. A row-column conflict forces at least min(65,R+1-k) nonclean cells, with natural subtraction.",
+  "novelty": "The same clean-cell set controls both cancellation and interpolation. Projecting the dirty cells onto each axis leaves enough intact lines below the threshold; commuting the two Lagrange sums then rules out any conflicting crossing. The count includes repeated queries and arbitrary table errors.",
+  "prior_art": [
+    {
+      "reference": "Mathlib.LinearAlgebra.Lagrange",
+      "relationship": "Uses classical univariate Lagrange reconstruction twice, not an assumed tensor-code distance theorem."
+    },
+    {
+      "reference": "EIP-8479 / LeanDA PeerDAS",
+      "relationship": "Motivates the 128-column model; the audit is an abstract variant, not a claim about deployed checks."
+    }
+  ],
+  "research_direction": "IV-C: Post-quantum PeerDAS cross-consistency",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Combined a scalar kernel bijection with double interpolation. Comparison limited to local digest excerpts and pinned library sources; no claim of literature priority."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/peerdas-cross-cell-law.json",
+    "reproduce": "Replay CrossAudit.cellLaw in the pinned Lean 4.36 policy v7 bundle with all six checkers."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xFb5f4cbA651E91BA0C856a12E2692fb1BD290Fa2",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "AI-assisted modeling, Lean proof construction and verification."
+  },
+  "limitations": "Fixed claims before sampling. No binding, transcript randomness, network availability or quantum reduction. Consistently replacing all claims and data is undetectable without an authenticated reference."
+}
