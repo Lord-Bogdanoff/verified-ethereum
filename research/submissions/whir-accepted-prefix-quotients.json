@@ -1,0 +1,32 @@
+{
+  "schema_version": 3,
+  "problem": "verified-ethereum",
+  "kind": "lemma",
+  "title": "From leanVM verifyWith acceptance to every prefix quotient of the first WHIR OOD and shifted-row discrepancy",
+  "claim": "For any deterministic permutation function and accepted byte proof, extract the announced layout and ladder. If the ladder has at least two levels, exhibit a successful WHIR run, its first fold, commitment, high coefficients, OOD sampling and value, query sampling, mixer x, openings and successful residual run. For every candidate low array form errors from the OOD scalar minus its multilinear evaluation followed by the high-corrected folded rows minus predicted novel evaluations. For every split P ++ Q of those errors the next claim minus the predicted update equals x eval(P,x) + x^(length P+1) eval(Q,x).",
+  "novelty": "The prefix can cut anywhere in the ordered query batch. The result identifies the exact residual quotient after removing those contributions, including repeated queries and x = 0, without assuming an honest low array or dividing by the mixer.",
+  "prior_art": [
+    {
+      "reference": "verified-ethereum #773, #789 and #784",
+      "relationship": "The ladder certificate, invariant principle and glued-array discrepancy motivate the question. Here the conclusion is a simultaneous Horner remainder identity at all cuts of the extracted error vector."
+    }
+  ],
+  "research_direction": "Algebraic soundness of the compiled leanVM WHIR verifier",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Derived from the pinned Statement verifier by decomposing successful binds and converting the power-weighted zip to Horner form. Comparison was limited to the supplied track digest and pinned definitions."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/whir-accepted-prefix-quotients.json",
+    "reproduce": "Run the policy v7 full Lean verifier on Main.acceptedShiftQuotient with Lean 4.36.0."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xFb5f4cbA651E91BA0C856a12E2692fb1BD290Fa2",
+    "contributions": "AI-assisted formulation, Lean proof and verification against the pinned executable semantics.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0"
+  },
+  "limitations": "First nonterminal level only. The WHIR entry state is existential. A single accepted mixer does not force individual errors to vanish; no binding or probabilistic soundness bound is asserted."
+}
