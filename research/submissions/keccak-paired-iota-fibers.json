@@ -1,0 +1,36 @@
+{
+  "schema_version": 3,
+  "problem": "verified-ethereum",
+  "kind": "lemma",
+  "title": "When does an accepted leanVM Keccak layer distinguish its two round constants?",
+  "claim": "For every deterministic permutation oracle, bytecode, public input and proof accepted by verifyWith, one seeded table execution supplies a Keccak walk. For every i below 12 its step 11-i uses the lane-zero masks of RC[i] and RC[i+12]. The theorem extracts the product read, both sumchecks, chi equation, quadratic input value and transposed weights with linked verifier states. With segment weights A,B and mask sums X,Y, replacing X,Y by r,q preserves the iota equation iff A(r-X)+B(q-Y)=0 or the instance weights sum to zero. Swapping the constants works exactly when A=B, X=Y or that sum vanishes.",
+  "novelty": "The reverse layer index is eliminated for both segments at once. The resulting criterion separates three reasons a fixed accepted gate cannot distinguish a transposition, without a nonzero-weight assumption or a probabilistic model.",
+  "prior_art": [
+    {
+      "reference": "verified-ethereum #764 and #774",
+      "relationship": "Related acceptance results extract linked Keccak claims and openings. Here the target is the full set of replacement mask sums and the exact swap criterion for each paired round."
+    },
+    {
+      "reference": "Statement.Verifier.Keccak.verifyKeccakLayer",
+      "relationship": "The imported program checks one weighted projection. The proof specializes its segment sum and factors the discrepancy for arbitrary replacements."
+    }
+  ],
+  "research_direction": "Deterministic algebraic consequences of leanVM verifier acceptance",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Derived by comparing the two segment terms in the pinned verifier. Search was limited to the supplied digest and hosted definitions."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/keccak-paired-iota-fibers.json",
+    "reproduce": "Check Main.acceptedIota with the Policy v7 full Lean 4.36 verifier."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xFb5f4cbA651E91BA0C856a12E2692fb1BD290Fa2",
+    "contributions": "AI-assisted derivation, Lean formalization and verification.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0"
+  },
+  "limitations": "The equations concern packed claims, not raw witness states. Replacement holds the transcript fixed and concerns the local gate only. No Poseidon2 or global soundness claim."
+}
