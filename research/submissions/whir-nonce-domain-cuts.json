@@ -1,0 +1,36 @@
+{
+  "schema_version": 3,
+  "problem": "verified-ethereum",
+  "kind": "lemma",
+  "title": "From leanVM verifyWith acceptance to the nonce and both domain-fold coefficients at every WHIR round",
+  "claim": "For any deterministic permutation function, bytecode, public digest and accepted bytes, the size reader yields a nonempty ladder. Each ladder cut admits a successful suffix run to a common final state with the cumulative alpha count. At every cut of its fold list, successful prefix, single step and suffix runs expose four scalar reads and the next nonce. The work lane is divisible by 2^foldGrindingBits; alpha comes from that nonce state and beta from its next empty duplex. The same pair gives the claim update and the affine lane fold at every domain point.",
+  "novelty": "The certificate isolates an arbitrary interior round rather than just recording a fold block. It connects a byte parser and two concrete sponge outputs to both algebraic uses of the challenge pair, without assuming an honest prover or a supplied transcript.",
+  "prior_art": [
+    {
+      "reference": "verified-ethereum #773 and #789",
+      "relationship": "Ladder certificates and gluing invariants address level transitions. Here each fold block is split at any chosen nonce and the two coefficients are recovered."
+    },
+    {
+      "reference": "verified-ethereum #716 and #790",
+      "relationship": "These address forward replay. This implication starts with verifier acceptance rather than producer data or a nonce budget."
+    }
+  ],
+  "research_direction": "leanVM verifier acceptance and WHIR consistency",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Derived by inverting the pinned Statement.Verifier.Lib interpreter and inducting on level and round prefixes. Comparison was limited to the supplied research digest and pinned sources."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/whir-nonce-domain-cuts.json",
+    "reproduce": "Check Main.nonceDomain in the full Lean 4.36 policy v7 bundle with the serialized kernels and audit."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xFb5f4cbA651E91BA0C856a12E2692fb1BD290Fa2",
+    "contributions": "AI-assisted statement design, Lean proof and kernel verification.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0"
+  },
+  "limitations": "Deterministic Id execution only. This extracts fold constraints, not query or OOD nonces, a work lower bound, or computational soundness."
+}
