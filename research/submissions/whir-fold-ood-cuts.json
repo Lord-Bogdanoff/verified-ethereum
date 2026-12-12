@@ -1,0 +1,42 @@
+{
+  "schema_version": 3,
+  "problem": "verified-ethereum",
+  "kind": "lemma",
+  "title": "Exactly which byte cuts replay leanVM WHIR from the first fold through the next level's OOD value?",
+  "claim": "For any pure Keccak-state map, fuel, initial verifier state, prior trees, next level, weight and lane array of size 2^m times 2^d, suppose runFrom emits b for the d fold rounds, low commitment, high coefficients and OOD evaluation. Its length is 16*(5*d+2+d+2). For every k the compiled run on take k b succeeds iff the initial ground slot is empty, m is positive and k covers b. Under those state and dimension conditions, one result, final sponge, root extension and scalar extension work for every appended suffix. The suffix and opening log are untouched and the added scalars serialize back to b.",
+  "novelty": "The cut criterion spans the moving boundary between strided folds and the next commitment. It derives the high count from actual lane growth and covers cuts inside either root half and the last evaluation. At dimension zero the OOD grind leaves a challenge pending at the value read, even if generation succeeded.",
+  "prior_art": [
+    {
+      "reference": "verified-ethereum #716, #763, #784, #790",
+      "relationship": "Related fold, grind and glue results. Here the target is every truncation of one connected generated prefix, including the tree build and the zero-dimensional boundary. No proof bundles reused."
+    }
+  ],
+  "research_direction": "leanVM byte-level completeness for non-final WHIR levels",
+  "provenance": {
+    "mode": "integration",
+    "sources": [
+      {
+        "reference": "https://github.com/leanEthereum/leanVM",
+        "title": "leanVM formal Statement",
+        "authors": [
+          "leanVM contributors"
+        ],
+        "relationship": "Imports the prover arrays, script runner and compiled transcript directly.",
+        "priority_evidence": "Pinned implementation predates this proof."
+      }
+    ],
+    "discovery_basis": ""
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/whir-fold-ood-cuts.json",
+    "reproduce": "Check Main.frontier under the pinned Lean 4.36 policy v7."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xFb5f4cbA651E91BA0C856a12E2692fb1BD290Fa2",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "AI-assisted theorem design and Lean proof."
+  },
+  "limitations": "Conditional on nonce search success. Stops before query grinding; not soundness or full execution completeness."
+}
