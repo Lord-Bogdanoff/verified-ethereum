@@ -1,0 +1,36 @@
+{
+  "schema_version": 3,
+  "problem": "verified-ethereum",
+  "kind": "lemma",
+  "title": "Sharp two-challenge soundness for batched PeerDAS cell quotient identities",
+  "claim": "For n+1 fixed openings over a q-element field let Z_j vanish simply on cell S_j, and sample z in T outside all cells and r in the field. Divisibility of f-I_j by Z_j is equivalent to agreement throughout the cell. If any cell disagrees and every residual f-I_j-Z_j Q_j has degree at most d, at most d q + (|T|-d) n pairs pass the r-power weighted sum of (f-I_j)/Z_j - Q_j at z (natural subtraction). Equality is realized for two arbitrary cells, repeated domains, or proportional denominator profiles off d exceptional points, given d <= |T|, n <= q and a nonempty last cell.",
+  "novelty": "A single inconsistent point gives a nonzero residual. Its zero rows cost q each, but only other rows pay the batching loss. For tightness split scaled nodal products by monic division into genuine degree-reduced cell claims and quotient polynomials against the zero blob. For two cells only the last coefficient need be active.",
+  "prior_art": [
+    {
+      "reference": "EIP-7594: PeerDAS",
+      "relationship": "Motivates opening an entire cell over a coset. The theorem studies a separate random-point algebraic check."
+    },
+    {
+      "reference": "Schwartz-Zippel polynomial identity testing",
+      "relationship": "Uses classical univariate root counting twice, with an explicit attaining family rather than a total-degree estimate."
+    }
+  ],
+  "research_direction": "IV-C PeerDAS batched cell quotient soundness",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Derived from the requested algebraic model and Mathlib nodal identities. Checked a local track digest sample, not an exhaustive literature or priority search."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/peerdas-cell-quotient-sharp.json",
+    "reproduce": "Run the pinned Policy v7 full Lean verifier on the artifact targeting CellBatch.sharp."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xFb5f4cbA651E91BA0C856a12E2692fb1BD290Fa2",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Designed the finite-field witness and formalized both directions and the challenge count."
+  },
+  "limitations": "Not a pairing, transcript or deployed verifier proof. The upper bound allows arbitrary cell sets; attainment is not asserted for every fixed family of three or more distinct cosets."
+}
