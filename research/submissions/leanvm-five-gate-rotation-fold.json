@@ -1,0 +1,36 @@
+{
+  "schema_version": 3,
+  "problem": "verified-ethereum",
+  "kind": "lemma",
+  "title": "Exact leanVM dot counts for a joint XOR, AND, OR and two-rotation AIR with a one-bit witness",
+  "claim": "For every positive width W, shift s and two Boolean words, fold five W-lane residuals with independent field coefficients. Exactly q^(5W) challenges accept the Boolean XOR, AND, OR and opposite cyclic reads, and exactly q^(5W-1) accept every other field-valued output. Main.gateFold proves this over every finite field and for leanVM Verifier.dot over E given a finite enumeration. Flipping only XOR lane zero on zero inputs attains the wrong-output count.",
+  "novelty": "Relates algebraic gate polynomials and modular Fin indexing directly to Boolean word operations. A normalized residual pivot gives an explicit bijection between the accepting fiber times the field and all challenges, even for simultaneous gate and rotation errors. The list proof transports the result to the pinned zipWith/foldl implementation.",
+  "prior_art": [
+    {
+      "reference": "Statement.Verifier.Multilinear: LeanVM.Protocol.Verifier.dot",
+      "relationship": "The imported evaluator supplies list arithmetic, not a semantic five-output correctness or counting theorem."
+    },
+    {
+      "reference": "BitFold.sharp",
+      "relationship": "Standalone bit decomposition concerns Booleanity and reconstruction; here inputs are Boolean by type and only cross-word operations and cyclic routing are checked."
+    }
+  ],
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/leanvm-five-gate-rotation-fold.json",
+    "reproduce": "Replay Main.gateFold from the Lean artifact using the pinned formal verifier."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xFb5f4cbA651E91BA0C856a12E2692fb1BD290Fa2",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Defined the joint gate relation and proved Boolean refinement, exact fiber counts, list transport and attainment."
+  },
+  "limitations": "Independent coefficients, not powers of one scalar. This is a local AIR model using the verifier dot primitive, not a claim that the deployed verifier samples this vector or implements these five gates as a single table.",
+  "research_direction": "leanVM cross-word AIR folding and cyclic routing",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Direct proof by truth tables, modular indexing and a pivot translation of finite challenge vectors."
+  }
+}
