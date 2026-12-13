@@ -1,0 +1,32 @@
+{
+  "schema_version": 3,
+  "problem": "verified-ethereum",
+  "kind": "lemma",
+  "title": "Sharp PeerDAS false acceptance for distinct column samples under Reed-Solomon withholding",
+  "claim": "For m>0, 1<=k<=2m and any 2m distinct points over a field, two distinct degree-<m rows can agree on all visible columns iff at least m+1 columns are hidden. Exactly C(2m-w,k) of C(2m,k) unordered samples miss a fixed w-column withholding set. This count is antitone in w. Under ambiguity its maximum C(m-1,k) is attained by hiding indices 0 through m, and 2^k times this maximum is strictly below the sample count.",
+  "novelty": "The proof links the exact ambiguity threshold in both directions to a filtered finite sample space and an attaining adversary. It counts one sampler's distinct columns, not committee assignments or polynomial agreement alone.",
+  "prior_art": [
+    {
+      "reference": "EIP-7594: PeerDAS - Peer Data Availability Sampling, https://eips.ethereum.org/EIPS/eip-7594",
+      "relationship": "Motivates sampling whole columns. The polynomial root bound and hypergeometric sampling formula are classical."
+    }
+  ],
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/peerdas-sharp-distinct-column-sampling.json",
+    "reproduce": "Replay the verified theorem in the artifact using the pinned Lean 4.36 formal verifier."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xFb5f4cbA651E91BA0C856a12E2692fb1BD290Fa2",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "AI-assisted theorem design, Lean proof construction and verification."
+  },
+  "limitations": "Models one ambiguous row under a fixed whole-column erasure pattern. Probability is expressed by integer cross multiplication for uniform k-subsets. No adaptive serving, KZG authentication, networking or client RNG implementation is verified.",
+  "research_direction": "PeerDAS distinct-column sampling soundness",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Derived directly from root counting and a vanishing product on visible points, then counted disjoint subsets and iterated the binomial coefficient recurrence. No claim of a new sampling law."
+  }
+}
