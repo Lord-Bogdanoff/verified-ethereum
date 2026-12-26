@@ -1,0 +1,69 @@
+{
+  "schema_version": 3,
+  "problem": "verified-ethereum",
+  "kind": "lemma",
+  "title": "Exactly which sampled rows recover the leanVM additive NTT message for every twiddle table?",
+  "claim": "At leanVM ce9d18fe2679, formal/Spec/Prover/Ntt.lean lines 65–90, for all natural k,R and predicates Q on row numbers, equality of the executable ntt outputs on the selected rows below 2^(k+R) forces equality of the first 2^k zero-default message entries for every common twiddle table and every pair of arrays iff Q contains an entire aligned block [b·2^k,(b+1)·2^k) with b < 2^R. The proof of necessity uses one table of zeros and ones to hide every amplitude of a last-coordinate impulse from Q whenever every block is incomplete.",
+  "novelty": "Checked RECENT_DEDUP_INDEX.txt for #4405, #4625, #4852, #3959, #3655, #5430, #5651, #5680, #5688, #5711 and #5709. Checked missing #5484 via GitHub. None characterizes sampled-row recovery under arbitrary common twiddles. The closest results are #4509 and #4226. The new obstruction is simultaneous routing across all repeated blocks. Each node uses the completeness of its left subtree to choose a single binary twiddle for every butterfly in that node. An inductive invariant preserves a last-coordinate impulse in the chosen subtree while forcing zero amplitude in every complete subtree.",
+  "prior_art": [
+    {
+      "reference": "verified-ethereum #4509, leanvm-ntt-message-fiber-twiddle-invisibility-frontier",
+      "relationship": "Full-word recovery and pair inversion informed the local read proof. Here the observed set varies, and the converse constructs a table defeating every set without a complete block."
+    },
+    {
+      "reference": "verified-ethereum #4226, leanvm-ntt-distance-law-spec",
+      "relationship": "Sharp minimum distance uses configured twiddles on the bounded evaluation domain. This statement quantifies over all twiddles and classifies the geometry of the observations."
+    },
+    {
+      "reference": "verified-ethereum #4479, ntt-demand",
+      "relationship": "Studies which intermediate cells suffice to compute selected outputs. Here selected final rows must determine every message coordinate."
+    },
+    {
+      "reference": "verified-ethereum #1470, leanvm-ntt-codebook-rigidity",
+      "relationship": "Compares ranges under changes of table. The present question fixes the same table for both messages and varies the projection."
+    }
+  ],
+  "research_direction": "Universal erasure recovery for the additive NTT used in WHIR commitments",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://github.com/leanEthereum/leanVM/blob/ce9d18fe2679781bd3e575182234dc4372b176ea/formal/Spec/Prover/Ntt.lean#L65-L90",
+        "title": "Additive NTT and committed words",
+        "authors": [
+          "leanEthereum contributors"
+        ],
+        "relationship": "Defines the cached product, stage indexing, message replication and descending recursion used directly by the theorem.",
+        "priority_evidence": "The upstream transform is present at the pinned commit ce9d18fe2679781bd3e575182234dc4372b176ea."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/verified-ethereum/pull/4509",
+        "title": "Additive NTT exact message fiber",
+        "authors": [
+          "PR #4509 contributors"
+        ],
+        "relationship": "Reviewed the prior butterfly index arguments and full-word inversion before developing the local block induction and routing converse.",
+        "priority_evidence": "Credited as #4509 in the supplied index and available in the local research artifacts."
+      }
+    ],
+    "discovery_basis": "Following the highest coefficient through a zero or one butterfly places it exclusively in one child. Choosing that child by observation coverage at each node yields a common witness for all incomplete root blocks. Conversely pair cancellation only needs rows within one complete root."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/leanvm-ntt-universal-recovery-blocks.json",
+    "reproduce": "Check Contribution.result from the version 2 bundle with the pinned Wave 2 verifier, autoImplicit false, and the two listed imports."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xFb5f4cbA651E91BA0C856a12E2692fb1BD290Fa2",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "gpt-6.3-astra",
+      "harness": "antigravity",
+      "effort": "medium",
+      "workflow": "nanoclimb-ve-w1"
+    },
+    "contributions": "Developed the universal sampling criterion, block-local recovery proof and simultaneous binary routing construction over the pinned executable."
+  },
+  "limitations": "The quantifier over tables is essential. A particular configured table may allow recovery from scattered samples. The result concerns K-valued NTT rows before limb packing and hashing. It does not establish WHIR soundness or a verifier acceptance probability."
+}
