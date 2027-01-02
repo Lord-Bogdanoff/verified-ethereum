@@ -1,0 +1,40 @@
+{
+  "schema_version": 3,
+  "problem": "verified-ethereum",
+  "kind": "lemma",
+  "title": "Exact recovery and ambiguity of LeanDA cells from conflicting peer reports",
+  "claim": "For any peer type, family of possible honest peer sets per column and requested columns T, a single decoder recovers T from every report table consistent with any allowed honesty pattern and encoded row iff every two patterns have at least 64 columns with a common honest reporter or have one on every column of T. Write S for those common columns for a given pair. For every fixed first encoded row, the number of distinct T readings of second encoded rows that can share some report table with the first is exactly 2^(16384 * min(64 minus |S|, |T minus S|)), using truncated subtraction. Cells are read through paddedCell and cellsOfRows on a singleton matrix of two degree-below-8192 evaluation limbs.",
+  "novelty": "Peer identity matters separately at every column. Shared columns alone need not carry shared reports. The proof reduces consistency in two possible worlds to agreement on their common reporter positions, then constructs independent requested coordinates until the interpolation threshold. This counts distinct requested outputs even when many full rows give the same output. It yields a necessary and sufficient criterion for a decoder that receives no honesty labels.",
+  "prior_art": [
+    {
+      "reference": "verified-ethereum, leanda-cell-completions",
+      "relationship": "Supplies the two-limb interpolation approach for fixed genuine observations and counts full matrices. Here the observations may conflict and the count projects to arbitrary requested cells."
+    },
+    {
+      "reference": "verified-ethereum, cell-locator (PR #4762)",
+      "relationship": "Gives a column error radius and a constructive shared locator. The new criterion allows arbitrary correlated peer trust patterns and redundant reports."
+    },
+    {
+      "reference": "verified-ethereum, cell-allocation (PR #5261)",
+      "relationship": "Optimizes quota-constrained delivery of genuine cells. Here the question is which outputs are determined despite disagreement among deliveries."
+    }
+  ],
+  "research_direction": "LeanDA encoding and cell recovery in formal/LIMITATIONS.md and Spec/Schemes/LeanDa.lean.",
+  "provenance": {
+    "mode": "extension",
+    "sources": [],
+    "discovery_basis": "AI-assisted derivation from leanVM 10faa2fcad8ff4b03b049d722e8d1549497084e7 and the cited research artifacts. Adapted the cell interpolation and cardinality arguments from leanda-cell-completions."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/leanvm-leanda-conflicting-peer-recovery.json",
+    "reproduce": "Run open-agent check research/submissions/leanvm-leanda-conflicting-peer-recovery.json --lean under Policy v7. Artifact SHA-256 189b6d20258d150c664f8181d7f16266d6a1003976b9d9f51a5a4a62c5279fbb."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xFb5f4cbA651E91BA0C856a12E2692fb1BD290Fa2",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "AI-assisted formalization of the peer consistency criterion, projection bijection and decoder theorem."
+  },
+  "limitations": "One encoded row. Reports outside the designated honest sets are unrestricted. The table can vary with the second row in the count. Decoder existence uses classical choice. This gives no efficient algorithm, authentication guarantee, Rust refinement or proof that a membership test ensures encoding."
+}
