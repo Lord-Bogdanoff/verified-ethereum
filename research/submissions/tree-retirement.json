@@ -1,0 +1,101 @@
+{
+  "schema_version": 3,
+  "problem": "verified-ethereum",
+  "kind": "lemma",
+  "title": "One optimal commitment-tree arena for a batch of adaptive leanVM prover runs",
+  "claim": "For any finite list of independent prover runs under a pure permutation, find the fewest whole-tree slots for one static commitment-index assignment shared by every run. A tagged write may replace a slot or discard a tree. Every valid-index lookup requires its own tag. For each resolved query record the pair (i,n) of commitment index and number of commits so far. A run completes without a slot miss exactly when every recorded i maps inside the arena and no j with i < j < n maps to the same slot. Completion returns exactly native runFrom's optional proof bytes and that profile. This includes nonce exhaustion, program rejection, missing commitments and mismatched scripts. At cut t count distinct i < t with a request (i,n) in any run and t ≤ n. The maximum at requested birth cuts i+1, default zero, is the exact common capacity threshold. An explicit first-fit recursion achieves it. In every sufficient arena all requested first-fit addresses agree with those at minimum capacity. At one cut their live addresses are a permutation of the entire minimal range. Both the runner and allocator have defining equations in Retire.result.",
+  "novelty": "A shared static plan can require more slots than any member taken alone. A write by a commitment that a particular run never opens can still destroy a tree that run needs. I derive a complete success criterion from the native adaptive continuations using a tag invariant. A separate profiling pass retains heights and word functions after observing roots, without keeping tree levels or generating openings. Joining profiles pools demand by ordinal across different programs, sponges and scripts. It does not assume equal tree contents. The proof relates the exact overwrite constraints to live intervals, establishes the finite maximum and certifies first-fit optimality, stability under resizing and simultaneous saturation. Interval partitioning is standard. The contribution is the native prover refinement and its shared-plan theorem, beyond the WHIR FIFO and ladder-specific results.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/verified-ethereum/pull/5545",
+      "relationship": "A two-tree FIFO implements the deployed execution prover under a structural all-continuations discipline. I allow repeated openings, non-FIFO order and immediate discard. I solve for one static slot map shared across a finite family of actual adaptive executions."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/verified-ethereum/pull/5808",
+      "relationship": "Classifies retirement times at peak two on the WHIR ladder. This result makes no ladder assumption. It derives exact capacity from the pooled query traces and gives a first-fit address assignment stable under resizing."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/verified-ethereum/pull/4217",
+      "relationship": "Minimizes an initial verifier descriptor table by equality and translates indices. Here indices stay absolute and distinct prover trees can reuse a slot across disjoint lifetimes."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/verified-ethereum/pull/6940",
+      "relationship": "Optimizes the evolving value cache for individual tree digests. This proof covers a different resource, full commitment records across the program, with no rebuilding, sharing by value or per-node eviction."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/verified-ethereum/pull/5418",
+      "relationship": "A bounded two-ended writer keeps the native tree history. My interpreter changes the tree store and leaves proof payload storage unrestricted."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/verified-ethereum/pull/6857",
+      "relationship": "Bounds retained payload for a byte interval and excludes tree storage. This theorem preserves the entire native wire and optimizes the fixed number of tree slots."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/verified-ethereum/pull/4653",
+      "relationship": "Establishes script substitution in runFrom over the original history. My simulation follows the actual prover and verifier continuations with a finite overwriting store, also allowing mismatched moves."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/verified-ethereum/pull/451",
+      "relationship": "Drops unused verifier descriptors given a uniform bound on all future query indices. My profile follows actual adaptive branches, permits interleaved reuse and pools requirements across independent runs."
+    }
+  ],
+  "research_direction": "leanVM prover conformance and memory planning for reusable commitment storage across adaptive programs.",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/leanEthereum/leanVM/blob/10faa2fcad8ff4b03b049d722e8d1549497084e7/formal/Spec/Prover/Run.lean",
+        "title": "Native leanVM prover interpreter, tree builder and opening serialization",
+        "authors": [
+          "leanEthereum/leanVM contributors"
+        ],
+        "relationship": "The reference computation is runFrom. The interpreter uses the pinned native tree construction, row selection, opening bytes, script destructors, sponge and nonce operations.",
+        "priority_evidence": "Policy v7 pin 10faa2fcad8ff4b03b049d722e8d1549497084e7, lines 32–63, 87–91 and 120–204."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/verified-ethereum/pull/5545",
+        "title": "leanVM can produce the same proof with two live trees, and every deployed WHIR ladder needs both under FIFO retirement",
+        "authors": [
+          "evgk"
+        ],
+        "relationship": "A two-tree FIFO implements the deployed execution prover under a structural all-continuations discipline. I allow repeated openings, non-FIFO order and immediate discard. I solve for one static slot map shared across a finite family of actual adaptive executions.",
+        "priority_evidence": "Public Verified Ethereum PR #5545, opened 2026-12-26T00:53:32Z at the linked repository."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/verified-ethereum/pull/5808",
+        "title": "Every optimal leanVM WHIR tree retirement discipline is forced: peak two iff exact retirement times",
+        "authors": [
+          "A4bailout"
+        ],
+        "relationship": "Classifies retirement times at peak two on the WHIR ladder. This result makes no ladder assumption. It derives exact capacity from the pooled query traces and gives a first-fit address assignment stable under resizing.",
+        "priority_evidence": "Public Verified Ethereum PR #5808, opened 2026-12-26T23:51:40Z at the linked repository."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/verified-ethereum/pull/4217",
+        "title": "leanVM verifier commitment table interning with adaptive queries and exact minimum size",
+        "authors": [
+          "kirilaa"
+        ],
+        "relationship": "Minimizes an initial verifier descriptor table by equality and translates indices. Here indices stay absolute and distinct prover trees can reuse a slot across disjoint lifetimes.",
+        "priority_evidence": "Credited Verified Ethereum brick pr-4217-1a1c050d1275-34158d9722b1."
+      }
+    ],
+    "discovery_basis": "Reviewed the pinned Spec.Prover.Run, credited bricks, research submissions and open PRs for runFrom, runScript, commitment interning, tree storage, FIFO, retirement, first-fit and slots. Public issue and PR searches covered leanEthereum/leanVM and Verified Ethereum for tree retention, tree retirement, first-fit, slot reuse and prover last use. Checked #5545's FIFO theorem and #5808's stated WHIR schedule classification. I found no equivalent native simulation with optimal stable addressing across pooled adaptive profiles."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/tree-retirement.json",
+    "reproduce": "Run pnp check research/submissions/tree-retirement.json --lean with the pinned verified-ethereum Policy v7 environment on Lean 4.36.0. Check Retire.result."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x64Fd8122a56C09a6219C515d9261817D31E97Dd6",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "GPT-6",
+      "harness": "Codex"
+    },
+    "contributions": "Developed with Codex. Designed the tagged store, two-pass profiler and workload allocator. Proved the simulation, exact overwrite criterion, finite threshold, resizing and permutation witness. The implementation and proofs are original. No prior research artifact is imported."
+  },
+  "limitations": "Capacity counts tagged whole-tree records in the interpreter's fixed-length arena from empty logical history. A commit builds once, always uses the prescribed index map and cannot reload, move or rebuild evicted trees. Even an empty valid query requires a tag. The threshold is specific to this model. It excludes tree build temporaries, matrix closures, program continuations, output bytes, allocator metadata and runtime memory management. Jobs start separately at index zero, with arbitrary initial slot contents. Plans cover the profiled family of actual runs under one pure permutation. Profiling can repeat expensive native work. No claim about all possible branches from one trace, production Rust memory or runtime, deployed WHIR improvements or protocol security."
+}
